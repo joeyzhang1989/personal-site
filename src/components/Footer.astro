@@ -1,0 +1,42 @@
+---
+export interface Props {}
+
+const currentYear = new Date().getFullYear();
+---
+
+<footer>
+  <div class="footer-content">
+    <p>&copy; {currentYear} Chenglong Zhang. All rights reserved.</p>
+    <p>Built with <a href="https://astro.build" target="_blank">Astro</a></p>
+  </div>
+</footer>
+
+<style>
+  footer {
+    background-color: var(--bg-secondary);
+    border-top: 1px solid var(--border-color);
+    padding: 2rem;
+    margin-top: 4rem;
+  }
+
+  .footer-content {
+    max-width: 800px;
+    margin: 0 auto;
+    text-align: center;
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+  }
+
+  .footer-content p {
+    margin: 0.5rem 0;
+  }
+
+  .footer-content a {
+    color: var(--color-accent);
+    text-decoration: none;
+  }
+
+  .footer-content a:hover {
+    text-decoration: underline;
+  }
+</style>
