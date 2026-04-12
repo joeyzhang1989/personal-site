@@ -6,8 +6,17 @@ const currentYear = new Date().getFullYear();
 
 <footer>
   <div class="footer-content">
-    <p>&copy; {currentYear} Chenglong Zhang. All rights reserved.</p>
-    <p>Built with <a href="https://astro.build" target="_blank">Astro</a></p>
+    <div class="footer-left">
+      <div class="footer-social">
+        <a href="https://www.linkedin.com/in/chenglongzhang/" target="_blank" rel="noopener noreferrer" title="LinkedIn">💼 LinkedIn</a>
+        <a href="https://github.com/joeyzhang1989" target="_blank" rel="noopener noreferrer" title="GitHub">💻 GitHub</a>
+        <a href="https://www.youtube.com/@HavingFun" target="_blank" rel="noopener noreferrer" title="YouTube">▶️ YouTube</a>
+      </div>
+    </div>
+    <div class="footer-right">
+      <p>&copy; {currentYear} Chenglong Zhang. All rights reserved.</p>
+      <p>Built with <a href="https://astro.build" target="_blank">Astro</a></p>
+    </div>
   </div>
 </footer>
 
@@ -20,15 +29,30 @@ const currentYear = new Date().getFullYear();
   }
 
   .footer-content {
-    max-width: 800px;
+    max-width: 1200px;
     margin: 0 auto;
-    text-align: center;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
     color: var(--text-secondary);
     font-size: 0.9rem;
   }
 
+  .footer-left {
+    display: flex;
+    align-items: center;
+  }
+
+  .footer-right {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    justify-content: flex-end;
+  }
+
   .footer-content p {
-    margin: 0.5rem 0;
+    margin: 0;
   }
 
   .footer-content a {
@@ -38,5 +62,21 @@ const currentYear = new Date().getFullYear();
 
   .footer-content a:hover {
     text-decoration: underline;
+  }
+
+  .footer-social {
+    display: flex;
+    gap: 1.5rem;
+    align-items: center;
+  }
+
+  .footer-social a {
+    opacity: 0.7;
+    transition: opacity 0.3s ease;
+    white-space: nowrap;
+  }
+
+  .footer-social a:hover {
+    opacity: 1;
   }
 </style>

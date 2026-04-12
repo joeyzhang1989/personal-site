@@ -5,12 +5,20 @@ export interface Props {}
 <header>
   <nav class="navbar">
     <div class="nav-container">
-      <a href="/zcl/" class="logo">ZCL</a>
-      <ul class="nav-menu">
+      <button id="menu-toggle" class="menu-toggle" aria-label="Toggle navigation menu">
+        <span class="hamburger"></span>
+        <span class="hamburger"></span>
+        <span class="hamburger"></span>
+      </button>
+      <ul class="nav-menu" id="nav-menu">
         <li><a href="/zcl/">Home</a></li>
         <li><a href="/zcl/work/">Work</a></li>
         <li><a href="/zcl/personal/">Personal</a></li>
         <li><a href="/zcl/blog/">Blog</a></li>
+        <li class="menu-divider"></li>
+        <li><a href="https://www.linkedin.com/in/chenglongzhang/" target="_blank" rel="noopener noreferrer">💼 LinkedIn</a></li>
+        <li><a href="https://github.com/joeyzhang1989" target="_blank" rel="noopener noreferrer">💻 GitHub</a></li>
+        <li><a href="https://www.youtube.com/@HavingFun" target="_blank" rel="noopener noreferrer">▶️ YouTube</a></li>
       </ul>
       <button id="theme-toggle" class="theme-toggle" aria-label="Toggle dark mode" title="Toggle dark mode">
         <span class="theme-icon">🌙</span>
@@ -20,11 +28,31 @@ export interface Props {}
 </header>
 
 <script>
+  const menuToggle = document.getElementById('menu-toggle');
+  const navMenu = document.getElementById('nav-menu');
   const themeToggle = document.getElementById('theme-toggle');
   const html = document.documentElement;
   
-  // Check for saved theme preference or default to 'light'
-  const currentTheme = localStorage.getItem('theme') || 'light';
+  // Menu toggle
+  menuToggle?.addEventListener('click', () => {
+    navMenu?.classList.toggle('active');
+    menuToggle.classList.toggle('active');
+  });
+
+  // Close menu when a link is clicked
+  navMenu?.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', () => {
+      navMenu.classList.remove('active');
+      menuToggle?.classList.remove('active');
+    });
+  });
+  
+  // Check for saved theme preference, or use system preference
+  const getSystemTheme = () => {
+    return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  };
+  
+  const currentTheme = localStorage.getItem('theme') || getSystemTheme();
   html.setAttribute('data-theme', currentTheme);
   updateThemeIcon(currentTheme);
   
@@ -42,6 +70,15 @@ export interface Props {}
       themeToggle.querySelector('.theme-icon')!.textContent = theme === 'light' ? '🌙' : '☀️';
     }
   }
+
+  // Listen for system theme changes
+  window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', (e) => {
+    if (!localStorage.getItem('theme')) {
+      const newTheme = e.matches ? 'dark' : 'light';
+      html.setAttribute('data-theme', newTheme);
+      updateThemeIcon(newTheme);
+    }
+  });
 </script>
 
 <style>
@@ -57,25 +94,81 @@ export interface Props {}
     max-width: 1200px;
     margin: 0 auto;
     padding: 1rem 2rem;
+    position: relative;
   }
 
   .nav-container {
     display: flex;
-    justify-content: space-between;
+    justify-content: flex-start;
     align-items: center;
+    gap: 1rem;
+    width: 100%;
+    position: relative;
   }
 
-  .logo {
-    font-size: 1.5rem;
-    font-weight: 700;
-    color: var(--color-accent);
-    text-decoration: none;
+  .menu-toggle {
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    transition: all 0.3s ease;
+  }
+
+  .hamburger {
+    width: 24px;
+    height: 2px;
+    background-color: var(--text-primary);
+    transition: all 0.3s ease;
+    display: block;
+  }
+
+  .menu-toggle.active .hamburger:nth-child(1) {
+    transform: rotate(45deg) translate(10px, 10px);
+  }
+
+  .menu-toggle.active .hamburger:nth-child(2) {
+    opacity: 0;
+  }
+
+  .menu-toggle.active .hamburger:nth-child(3) {
+    transform: rotate(-45deg) translate(7px, -7px);
   }
 
   .nav-menu {
-    display: flex;
+    display: none;
+    position: absolute;
+    top: calc(100% + 1rem);
+    left: 2rem;
+    right: 2rem;
+    background-color: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
     list-style: none;
-    gap: 2rem;
+    margin: 0;
+    padding: 0;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .nav-menu.active {
+    display: flex;
+  }
+
+  .nav-menu li {
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .nav-menu li:last-child {
+    border-bottom: none;
+  }
+
+  .menu-divider {
+    height: 0;
+    background: none;
+    border: none;
     margin: 0;
     padding: 0;
   }
@@ -85,9 +178,12 @@ export interface Props {}
     text-decoration: none;
     font-weight: 500;
     transition: color 0.3s ease;
+    display: block;
+    padding: 1rem 1.5rem;
   }
 
   .nav-menu a:hover {
+    background-color: var(--border-color);
     color: var(--color-accent);
   }
 
@@ -101,6 +197,7 @@ export interface Props {}
     align-items: center;
     justify-content: center;
     transition: transform 0.3s ease;
+    margin-left: auto;
   }
 
   .theme-toggle:hover {
@@ -116,14 +213,47 @@ export interface Props {}
     transform: rotate(20deg);
   }
 
-  @media (max-width: 640px) {
-    .nav-menu {
-      gap: 1rem;
-      font-size: 0.9rem;
+  @media (max-width: 767px) {
+    .theme-toggle {
+      margin-left: auto;
+    }
+  }
+
+  @media (min-width: 768px) {
+    .menu-toggle {
+      display: none;
     }
 
-    .navbar {
-      padding: 0.75rem 1rem;
+    .nav-container {
+      gap: 2rem;
+    }
+
+    .nav-menu {
+      display: flex !important;
+      position: static;
+      flex-direction: row;
+      border: none;
+      padding: 0;
+      gap: 2rem;
+      top: auto;
+      left: auto;
+      right: auto;
+    }
+
+    .nav-menu li {
+      border-bottom: none;
+    }
+
+    .nav-menu a {
+      padding: 0;
+    }
+
+    .menu-divider {
+      display: none;
+    }
+
+    .theme-toggle {
+      margin-left: auto;
     }
   }
 </style>

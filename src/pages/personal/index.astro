@@ -1,7 +1,6 @@
 ---
 import Header from '../../components/Header.astro';
 import Footer from '../../components/Footer.astro';
-import ContactSection from '../../components/ContactSection.astro';
 ---
 
 <!DOCTYPE html>
@@ -84,26 +83,6 @@ import ContactSection from '../../components/ContactSection.astro';
           </div>
         </div>
       </section>
-
-      <section class="social">
-        <h2>Connect With Me</h2>
-        <div class="social-grid">
-          <a href="https://www.youtube.com/@HavingFun" target="_blank" class="social-link">
-            <span class="social-icon">▶️</span>
-            <span>YouTube</span>
-          </a>
-          <a href="https://www.linkedin.com/in/chenglongzhang/" target="_blank" class="social-link">
-            <span class="social-icon">💼</span>
-            <span>LinkedIn</span>
-          </a>
-          <a href="https://github.com/joeyzhang1989" target="_blank" class="social-link">
-            <span class="social-icon">💻</span>
-            <span>GitHub</span>
-          </a>
-        </div>
-      </section>
-
-      <ContactSection />
     </main>
     <Footer />
 
@@ -131,8 +110,7 @@ import ContactSection from '../../components/ContactSection.astro';
       }
 
       .interests,
-      .projects,
-      .social {
+      .projects {
         margin: 4rem 0;
       }
 
@@ -204,35 +182,6 @@ import ContactSection from '../../components/ContactSection.astro';
         color: var(--color-muted);
         margin: 0;
         font-size: 0.95rem;
-      }
-
-      .social-grid {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-        gap: 1rem;
-      }
-
-      .social-link {
-        display: flex;
-        align-items: center;
-        gap: 0.75rem;
-        padding: 1rem;
-        border: 1px solid var(--border-color);
-        border-radius: 8px;
-        text-decoration: none;
-        color: var(--text-primary);
-        transition: all 0.3s ease;
-        font-weight: 500;
-      }
-
-      .social-link:hover {
-        background-color: var(--color-accent);
-        color: white;
-        border-color: var(--color-accent);
-      }
-
-      .social-icon {
-        font-size: 1.5rem;
       }
     </style>
   </body>
