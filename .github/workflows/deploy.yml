@@ -29,6 +29,16 @@ jobs:
       - name: Install dependencies
         run: npm install
 
+      - name: Check npm package issues
+        id: npm-check
+        run: |
+          if npm audit --audit-level=moderate; then
+            echo "npm-issues=false" >> $GITHUB_OUTPUT
+          else
+            echo "npm-issues=true" >> $GITHUB_OUTPUT
+            exit 1
+          fi
+
       - name: Build Astro project
         run: npm run build
 
@@ -38,7 +48,7 @@ jobs:
           path: './dist'
 
   deploy:
-    if: github.ref == 'refs/heads/main'
+    if: github.ref == 'refs/heads/main' && needs.build.result == 'success'
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
