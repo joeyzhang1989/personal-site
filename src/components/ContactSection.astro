@@ -1,0 +1,100 @@
+---
+export interface Props {}
+---
+
+<section class="contact-section">
+  <div class="contact-container">
+    <h2>Connect with me</h2>
+    <div class="social-content">
+      <a href="https://www.linkedin.com/in/chenglongzhang/" target="_blank" rel="noopener noreferrer">💼 LinkedIn</a>
+      <a href="https://github.com/joeyzhang1989" target="_blank" rel="noopener noreferrer">💻 GitHub</a>
+      <a href="https://www.youtube.com/@HavingFun" target="_blank" rel="noopener noreferrer">▶️ YouTube</a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .contact-section {
+    background-color: var(--bg-secondary);
+    border-top: 1px solid var(--border-color);
+    border-bottom: 1px solid var(--border-color);
+    margin: 2rem 0;
+    padding: 2rem 0;
+  }
+
+  .contact-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 2rem;
+  }
+
+  h2 {
+    color: var(--color-accent);
+    margin-top: 0;
+    margin-bottom: 2rem;
+    font-size: 1.5rem;
+  }
+
+  .contact-content {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2rem;
+    margin-bottom: 2rem;
+  }
+
+  .contact-item h3 {
+    color: var(--text-primary);
+    margin-top: 0;
+    margin-bottom: 0.5rem;
+    font-size: 1rem;
+  }
+
+  .contact-item a {
+    color: var(--color-accent);
+    text-decoration: none;
+    transition: color 0.3s ease;
+  }
+
+  .contact-item a:hover {
+    text-decoration: underline;
+  }
+
+  .social-content {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  .social-content a {
+    display: inline-block;
+    padding: 0.5rem 1rem;
+    background-color: var(--color-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+    color: var(--color-accent);
+    text-decoration: none;
+    transition: all 0.3s ease;
+  }
+
+  .social-content a:hover {
+    background-color: var(--color-accent);
+    color: white;
+    border-color: var(--color-accent);
+    text-decoration: none;
+  }
+
+  @media (max-width: 640px) {
+    .contact-container {
+      padding: 0 1rem;
+    }
+
+    .contact-content {
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+    }
+
+    h2 {
+      font-size: 1.25rem;
+    }
+  }
+</style>
