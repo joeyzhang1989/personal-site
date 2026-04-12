@@ -1,0 +1,220 @@
+---
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+---
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <title>Personal | Chenglong Zhang</title>
+    <style is:global>
+      :root {
+        --color-bg: #ffffff;
+        --color-text: #1a1a1a;
+        --color-accent: #2563eb;
+        --color-muted: #6b7280;
+      }
+      
+      html {
+        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+        background-color: var(--color-bg);
+        color: var(--color-text);
+      }
+      
+      body {
+        margin: 0;
+        padding: 0;
+      }
+    </style>
+  </head>
+  <body>
+    <Header />
+    <main class="container">
+      <section class="intro">
+        <h1>Personal</h1>
+        <p class="subtitle">Non-work content and interests</p>
+      </section>
+
+      <section class="interests">
+        <h2>YouTube Channel</h2>
+        <div class="interest-card">
+          <h3>@HavingFun</h3>
+          <p>I enjoy sharing gaming content, particularly PS5 game walkthroughs. Check out my channel for gameplay videos and gaming tips!</p>
+          <a href="https://www.youtube.com/@HavingFun" target="_blank" class="button">Visit YouTube Channel</a>
+        </div>
+      </section>
+
+      <section class="projects">
+        <h2>Personal Interests</h2>
+        <div class="interest-grid">
+          <div class="interest-item">
+            <h3>Gaming</h3>
+            <p>Passionate about PS5 gaming and sharing gaming experiences with the community.</p>
+          </div>
+          <div class="interest-item">
+            <h3>Content Creation</h3>
+            <p>Creating and sharing engaging content that inspires and entertains.</p>
+          </div>
+          <div class="interest-item">
+            <h3>Learning</h3>
+            <p>Continuously exploring new technologies and techniques in both gaming and development.</p>
+          </div>
+          <div class="interest-item">
+            <h3>Community</h3>
+            <p>Building and engaging with communities around shared interests.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="social">
+        <h2>Connect With Me</h2>
+        <div class="social-grid">
+          <a href="https://www.youtube.com/@HavingFun" target="_blank" class="social-link">
+            <span class="social-icon">▶️</span>
+            <span>YouTube</span>
+          </a>
+          <a href="https://www.linkedin.com/in/chenglongzhang/" target="_blank" class="social-link">
+            <span class="social-icon">💼</span>
+            <span>LinkedIn</span>
+          </a>
+          <a href="https://github.com/joeyzhang1989" target="_blank" class="social-link">
+            <span class="social-icon">💻</span>
+            <span>GitHub</span>
+          </a>
+        </div>
+      </section>
+    </main>
+    <Footer />
+
+    <style>
+      .container {
+        max-width: 900px;
+        margin: 0 auto;
+        padding: 2rem;
+      }
+
+      .intro {
+        text-align: center;
+        margin: 3rem 0;
+      }
+
+      .intro h1 {
+        font-size: 2.5rem;
+        margin: 0 0 1rem 0;
+      }
+
+      .subtitle {
+        color: var(--color-muted);
+        font-size: 1.1rem;
+        margin: 0;
+      }
+
+      .interests,
+      .projects,
+      .social {
+        margin: 4rem 0;
+      }
+
+      h2 {
+        font-size: 1.8rem;
+        margin-bottom: 2rem;
+        color: var(--color-text);
+      }
+
+      .interest-card {
+        padding: 2rem;
+        border: 2px solid var(--color-accent);
+        border-radius: 8px;
+        background-color: #f0f9ff;
+        text-align: center;
+      }
+
+      .interest-card h3 {
+        color: var(--color-accent);
+        margin-top: 0;
+        font-size: 1.5rem;
+      }
+
+      .interest-card p {
+        color: var(--color-text);
+        line-height: 1.6;
+        margin: 1rem 0;
+      }
+
+      .button {
+        display: inline-block;
+        padding: 0.75rem 1.5rem;
+        background-color: var(--color-accent);
+        color: white;
+        text-decoration: none;
+        border-radius: 4px;
+        font-weight: 500;
+        transition: background-color 0.3s ease;
+      }
+
+      .button:hover {
+        background-color: #1d4ed8;
+      }
+
+      .interest-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 1.5rem;
+      }
+
+      .interest-item {
+        padding: 1.5rem;
+        border: 1px solid #e5e7eb;
+        border-radius: 8px;
+        transition: all 0.3s ease;
+      }
+
+      .interest-item:hover {
+        border-color: var(--color-accent);
+        box-shadow: 0 4px 12px rgba(37, 99, 235, 0.1);
+      }
+
+      .interest-item h3 {
+        color: var(--color-accent);
+        margin-top: 0;
+      }
+
+      .interest-item p {
+        color: var(--color-muted);
+        margin: 0;
+        font-size: 0.95rem;
+      }
+
+      .social-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+        gap: 1rem;
+      }
+
+      .social-link {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        padding: 1rem;
+        border: 1px solid #e5e7eb;
+        border-radius: 8px;
+        text-decoration: none;
+        color: var(--color-text);
+        transition: all 0.3s ease;
+        font-weight: 500;
+      }
+
+      .social-link:hover {
+        background-color: var(--color-accent);
+        color: white;
+        border-color: var(--color-accent);
+      }
+
+      .social-icon {
+        font-size: 1.5rem;
+      }
+    </style>
+  </body>
+</html>

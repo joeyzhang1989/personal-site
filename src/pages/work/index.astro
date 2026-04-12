@@ -1,0 +1,230 @@
+---
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+---
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <title>Work | Chenglong Zhang</title>
+    <style is:global>
+      :root {
+        --color-bg: #ffffff;
+        --color-text: #1a1a1a;
+        --color-accent: #2563eb;
+        --color-muted: #6b7280;
+      }
+      
+      html {
+        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+        background-color: var(--color-bg);
+        color: var(--color-text);
+      }
+      
+      body {
+        margin: 0;
+        padding: 0;
+      }
+    </style>
+  </head>
+  <body>
+    <Header />
+    <main class="container">
+      <section class="intro">
+        <h1>Work & Experience</h1>
+        <p class="subtitle">Professional experience and online CV</p>
+      </section>
+
+      <section class="experience">
+        <h2>Experience</h2>
+        <div class="experience-item">
+          <div class="experience-header">
+            <h3>Full Stack Developer</h3>
+            <span class="date">Current</span>
+          </div>
+          <p class="company">Various Companies</p>
+          <ul>
+            <li>Developed and maintained web applications using React and Java</li>
+            <li>Implemented backend services with Spring Boot and AWS</li>
+            <li>Led code reviews and mentored junior developers</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="skills">
+        <h2>Technical Skills</h2>
+        <div class="skill-grid">
+          <div class="skill-set">
+            <h3>Frontend</h3>
+            <ul>
+              <li>React</li>
+              <li>TypeScript</li>
+              <li>Tailwind CSS</li>
+              <li>Astro</li>
+              <li>Next.js</li>
+            </ul>
+          </div>
+          <div class="skill-set">
+            <h3>Backend</h3>
+            <ul>
+              <li>Java</li>
+              <li>Spring Boot</li>
+              <li>Spring Cloud</li>
+              <li>AWS</li>
+              <li>Microservices</li>
+            </ul>
+          </div>
+          <div class="skill-set">
+            <h3>Databases</h3>
+            <ul>
+              <li>MySQL</li>
+              <li>PostgreSQL</li>
+              <li>Redis</li>
+              <li>MongoDB</li>
+              <li>Pinecone</li>
+            </ul>
+          </div>
+          <div class="skill-set">
+            <h3>Tools & Platforms</h3>
+            <ul>
+              <li>Git</li>
+              <li>Docker</li>
+              <li>CI/CD</li>
+              <li>Vercel</li>
+              <li>GitHub Actions</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="cta">
+        <p>For detailed information, visit my <a href="https://www.linkedin.com/in/chenglongzhang/" target="_blank">LinkedIn profile</a>.</p>
+      </section>
+    </main>
+    <Footer />
+
+    <style>
+      .container {
+        max-width: 900px;
+        margin: 0 auto;
+        padding: 2rem;
+      }
+
+      .intro {
+        text-align: center;
+        margin: 3rem 0;
+      }
+
+      .intro h1 {
+        font-size: 2.5rem;
+        margin: 0 0 1rem 0;
+      }
+
+      .subtitle {
+        color: var(--color-muted);
+        font-size: 1.1rem;
+        margin: 0;
+      }
+
+      .experience {
+        margin: 4rem 0;
+      }
+
+      .experience h2,
+      .skills h2 {
+        font-size: 1.8rem;
+        margin-bottom: 2rem;
+        color: var(--color-text);
+      }
+
+      .experience-item {
+        padding: 2rem;
+        border-left: 4px solid var(--color-accent);
+        background-color: #f9fafb;
+        border-radius: 4px;
+        margin-bottom: 1.5rem;
+      }
+
+      .experience-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 0.5rem;
+      }
+
+      .experience-header h3 {
+        margin: 0;
+        color: var(--color-accent);
+      }
+
+      .date {
+        color: var(--color-muted);
+        font-size: 0.9rem;
+      }
+
+      .company {
+        margin: 0.5rem 0 1rem 0;
+        color: var(--color-muted);
+        font-weight: 500;
+      }
+
+      .experience-item ul {
+        margin: 0;
+        padding-left: 1.5rem;
+        color: var(--color-text);
+      }
+
+      .experience-item li {
+        margin: 0.5rem 0;
+      }
+
+      .skill-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 2rem;
+      }
+
+      .skill-set {
+        padding: 1.5rem;
+        border: 1px solid #e5e7eb;
+        border-radius: 8px;
+      }
+
+      .skill-set h3 {
+        color: var(--color-accent);
+        margin-top: 0;
+      }
+
+      .skill-set ul {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+      }
+
+      .skill-set li {
+        padding: 0.5rem 0;
+        color: var(--color-muted);
+      }
+
+      .cta {
+        text-align: center;
+        margin: 4rem 0 2rem 0;
+        padding: 2rem;
+        background-color: #f0f9ff;
+        border-radius: 8px;
+      }
+
+      .cta a {
+        color: var(--color-accent);
+        text-decoration: none;
+        font-weight: 500;
+      }
+
+      .cta a:hover {
+        text-decoration: underline;
+      }
+    </style>
+  </body>
+</html>

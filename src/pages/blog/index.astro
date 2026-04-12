@@ -1,0 +1,179 @@
+---
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+---
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <title>Blog | Chenglong Zhang</title>
+    <style is:global>
+      :root {
+        --color-bg: #ffffff;
+        --color-text: #1a1a1a;
+        --color-accent: #2563eb;
+        --color-muted: #6b7280;
+      }
+      
+      html {
+        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+        background-color: var(--color-bg);
+        color: var(--color-text);
+      }
+      
+      body {
+        margin: 0;
+        padding: 0;
+      }
+    </style>
+  </head>
+  <body>
+    <Header />
+    <main class="container">
+      <section class="intro">
+        <h1>Blog</h1>
+        <p class="subtitle">Articles, projects, and thoughts</p>
+      </section>
+
+      <section class="blog-content">
+        <h2>Coming Soon</h2>
+        <div class="placeholder">
+          <p>Blog posts and articles coming soon! Check back for updates on:</p>
+          <ul>
+            <li>Personal projects</li>
+            <li>Gaming experiences</li>
+            <li>AI and machine learning insights</li>
+            <li>Startup ideas and learnings</li>
+            <li>Travel reflections</li>
+            <li>Technology tips and tutorials</li>
+          </ul>
+          <p>In the meantime, feel free to explore the other sections of this site.</p>
+        </div>
+      </section>
+
+      <section class="categories">
+        <h2>Planned Categories</h2>
+        <div class="category-grid">
+          <div class="category-card">
+            <h3>🎮 Gaming</h3>
+            <p>Game reviews, walkthroughs, and gaming experiences</p>
+          </div>
+          <div class="category-card">
+            <h3>✈️ Travel</h3>
+            <p>Travel diaries and memorable journeys</p>
+          </div>
+          <div class="category-card">
+            <h3>🤖 AI & Tech</h3>
+            <p>Exploring AI, machine learning, and emerging technologies</p>
+          </div>
+          <div class="category-card">
+            <h3>🚀 Startup</h3>
+            <p>Startup experiences, ideas, and learnings</p>
+          </div>
+        </div>
+      </section>
+    </main>
+    <Footer />
+
+    <style>
+      .container {
+        max-width: 900px;
+        margin: 0 auto;
+        padding: 2rem;
+      }
+
+      .intro {
+        text-align: center;
+        margin: 3rem 0;
+      }
+
+      .intro h1 {
+        font-size: 2.5rem;
+        margin: 0 0 1rem 0;
+      }
+
+      .subtitle {
+        color: var(--color-muted);
+        font-size: 1.1rem;
+        margin: 0;
+      }
+
+      .blog-content,
+      .categories {
+        margin: 4rem 0;
+      }
+
+      h2 {
+        font-size: 1.8rem;
+        margin-bottom: 2rem;
+        color: var(--color-text);
+      }
+
+      .placeholder {
+        padding: 3rem 2rem;
+        background-color: #f9fafb;
+        border-radius: 8px;
+        text-align: center;
+        border: 2px dashed #e5e7eb;
+      }
+
+      .placeholder p {
+        color: var(--color-muted);
+        line-height: 1.6;
+        margin: 1rem 0;
+      }
+
+      .placeholder ul {
+        list-style: none;
+        padding: 0;
+        margin: 1.5rem 0;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+        gap: 1rem;
+      }
+
+      .placeholder li {
+        padding: 0.75rem;
+        background-color: white;
+        border-radius: 4px;
+        color: var(--color-accent);
+        font-weight: 500;
+      }
+
+      .category-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 1.5rem;
+      }
+
+      .category-card {
+        padding: 2rem;
+        border: 1px solid #e5e7eb;
+        border-radius: 8px;
+        background-color: #f9fafb;
+        transition: all 0.3s ease;
+        text-align: center;
+      }
+
+      .category-card:hover {
+        border-color: var(--color-accent);
+        box-shadow: 0 4px 12px rgba(37, 99, 235, 0.1);
+        transform: translateY(-2px);
+      }
+
+      .category-card h3 {
+        color: var(--color-accent);
+        margin-top: 0;
+        font-size: 1.25rem;
+      }
+
+      .category-card p {
+        color: var(--color-muted);
+        margin: 0;
+        font-size: 0.95rem;
+      }
+    </style>
+  </body>
+</html>
