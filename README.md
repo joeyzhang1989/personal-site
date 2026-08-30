@@ -55,8 +55,7 @@ A modern personal portfolio website of Chenglong Zhang, a Senior Data Engineer &
 │   │   └── BaseLayout.astro (shared HTML shell, global styles, theme init)
 │   └── components/
 │       ├── Header.astro (nav + dark mode toggle)
-│       ├── Footer.astro
-│       └── ContactSection.astro
+│       └── Footer.astro
 ├── .github/workflows/
 │   └── deploy.yml (GitHub Pages deployment)
 ├── astro.config.mjs (Astro configuration)
