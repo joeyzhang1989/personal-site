@@ -1,5 +1,5 @@
 ---
-export interface Props {}
+const base = import.meta.env.BASE_URL;
 ---
 
 <header>
@@ -11,10 +11,10 @@ export interface Props {}
         <span class="hamburger"></span>
       </button>
       <ul class="nav-menu" id="nav-menu">
-        <li><a href="/zcl/">Home</a></li>
-        <li><a href="/zcl/work/">Work</a></li>
-        <li><a href="/zcl/personal/">Personal</a></li>
-        <li><a href="/zcl/blog/">Blog</a></li>
+        <li><a href={base}>Home</a></li>
+        <li><a href={`${base}work/`}>Work</a></li>
+        <li><a href={`${base}personal/`}>Personal</a></li>
+        <li><a href={`${base}blog/`}>Blog</a></li>
         <li class="menu-divider"></li>
         <li><a href="https://www.linkedin.com/in/chenglongzhang/" target="_blank" rel="noopener noreferrer">💼 LinkedIn</a></li>
         <li><a href="https://github.com/joeyzhang1989" target="_blank" rel="noopener noreferrer">💻 GitHub</a></li>
@@ -47,14 +47,8 @@ export interface Props {}
     });
   });
   
-  // Check for saved theme preference, or use system preference
-  const getSystemTheme = () => {
-    return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-  };
-  
-  const currentTheme = localStorage.getItem('theme') || getSystemTheme();
-  html.setAttribute('data-theme', currentTheme);
-  updateThemeIcon(currentTheme);
+  // Theme is initialized by an inline script in BaseLayout <head>; sync the icon
+  updateThemeIcon(html.getAttribute('data-theme') || 'light');
   
   // Toggle theme
   themeToggle?.addEventListener('click', () => {

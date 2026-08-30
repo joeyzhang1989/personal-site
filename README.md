@@ -51,15 +51,20 @@ A modern personal portfolio website of Chenglong Zhang, a Senior Data Engineer &
 │   │   ├── work/index.astro (work section)
 │   │   ├── personal/index.astro (personal section)
 │   │   └── blog/index.astro (blog section)
-│   ├── components/
-│   │   ├── Header.astro
-│   │   └── Footer.astro
-│   └── content/
-│       └── blog/ (future blog posts)
+│   ├── layouts/
+│   │   └── BaseLayout.astro (shared HTML shell, global styles, theme init)
+│   └── components/
+│       ├── Header.astro (nav + dark mode toggle)
+│       ├── Footer.astro
+│       └── ContactSection.astro
+├── .github/workflows/
+│   └── deploy.yml (GitHub Pages deployment)
 ├── astro.config.mjs (Astro configuration)
 ├── package.json
 └── tsconfig.json
 ```
+
+All pages use `BaseLayout.astro`, which provides the shared HTML boilerplate, global CSS theme variables, and an inline script that applies the saved theme before first paint (no flash of wrong theme). Internal links use `import.meta.env.BASE_URL` so they stay correct if the base path changes.
 
 ## Getting Started
 
@@ -146,7 +151,7 @@ The site is automatically deployed to GitHub Pages whenever you push to the `mai
 
 ## Technologies Used
 
-- **Astro 6.1.5** - Static site generator
+- **Astro 7.2** - Static site generator
 - **TypeScript** - Type-safe development
 - **CSS** - Custom styling
 - **GitHub Pages** - Hosting
@@ -156,9 +161,11 @@ The site is automatically deployed to GitHub Pages whenever you push to the `mai
 
 The site includes a **dark mode toggle** in the header that allows users to switch between light and dark themes. Your theme preference is automatically saved to browser local storage and will persist across sessions.
 
+- **No Flash on Load**: An inline script in `BaseLayout.astro` applies the saved/system theme before the page renders
 - **Toggle Button**: Located in the header with moon/sun emoji icons
 - **CSS Variables**: Dynamic color scheme definitions for both themes
 - **Persistent Storage**: Theme preference saved using localStorage API
+- **System Preference**: Falls back to `prefers-color-scheme` and follows system changes when no preference is saved
 - **Smooth Transitions**: 300ms transitions when switching themes
 
 ## Future Enhancements

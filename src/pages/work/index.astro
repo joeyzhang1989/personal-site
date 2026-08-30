@@ -1,53 +1,8 @@
 ---
-import Header from '../../components/Header.astro';
-import Footer from '../../components/Footer.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
 ---
 
-<!DOCTYPE html>
-<html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width" />
-    <title>Work | Chenglong Zhang</title>
-    <style is:global>
-      :root {
-        --color-bg: #ffffff;
-        --color-text: #1a1a1a;
-        --color-accent: #2563eb;
-        --color-muted: #6b7280;
-        --bg-secondary: #f9fafb;
-        --border-color: #e5e7eb;
-        --text-primary: #1a1a1a;
-        --text-secondary: #6b7280;
-      }
-
-      html[data-theme="dark"] {
-        --color-bg: #1a1a1a;
-        --color-text: #f5f5f5;
-        --color-accent: #3b82f6;
-        --color-muted: #9ca3af;
-        --bg-secondary: #2d2d2d;
-        --border-color: #404040;
-        --text-primary: #f5f5f5;
-        --text-secondary: #9ca3af;
-      }
-      
-      html {
-        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
-        background-color: var(--color-bg);
-        color: var(--color-text);
-        transition: background-color 0.3s ease, color 0.3s ease;
-      }
-      
-      body {
-        margin: 0;
-        padding: 0;
-      }
-    </style>
-  </head>
-  <body>
-    <Header />
-    <main class="container">
+<BaseLayout title="Work | Chenglong Zhang" description="Professional experience and technical skills of Chenglong Zhang">
       <section class="intro">
         <h1>Work & Experience</h1>
         <p class="subtitle">Professional experience and online CV</p>
@@ -193,16 +148,8 @@ import Footer from '../../components/Footer.astro';
       <section class="cta">
         <p>For detailed information, visit my <a href="https://www.linkedin.com/in/chenglongzhang/" target="_blank">LinkedIn profile</a>.</p>
       </section>
-    </main>
-    <Footer />
 
     <style>
-      .container {
-        max-width: 900px;
-        margin: 0 auto;
-        padding: 2rem;
-      }
-
       .intro {
         text-align: center;
         margin: 3rem 0;
@@ -317,5 +264,4 @@ import Footer from '../../components/Footer.astro';
         text-decoration: underline;
       }
     </style>
-  </body>
-</html>
+</BaseLayout>
